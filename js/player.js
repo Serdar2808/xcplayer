@@ -877,7 +877,9 @@ var Player = {
       // Streaming-Infos anzeigen
     }
     if(w&&h){
-      var res=h>=2160?'4K':h>=1080?'1080p':h>=720?'720p':h>=576?'576p':'SD';
+      // Kinobreitbild ohne Balken (z.B. 1920x800) zählt nach der Breite: so hoch wäre es in 16:9
+      var eh=Math.max(h, w*9/16);
+      var res=eh>=2160?'4K':eh>=1080?'1080p':eh>=720?'720p':eh>=576?'576p':'SD';
       badges+='<span class="badge badge-res">'+res+'</span>';
     } else {
       badges+='<span class="badge badge-buf">Buffering</span>';
